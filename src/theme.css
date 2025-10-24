@@ -1,0 +1,23 @@
+@theme {
+  --color-primary: #06aed5;
+  --color-primary-50: #e8f9fc;
+  --color-primary-100: #c6f2fd;
+  --color-primary-200: #8defdc;
+  --color-primary-300: #53d9fb;
+  --color-primary-400: #06aed5;
+  --color-primary-500: #06aed5;
+  --color-primary-600: #04819f;
+  --color-primary-700: #035569;
+  --color-primary-800: #023d4b;
+  --color-primary-900: #01252e;
+  --color-primary-950: #011519;
+
+  --font-slab: 'Roboto Slab', serif;
+  --font-inter: 'Inter', sans-serif;
+}
+
+@layer base {
+  h1 {
+    font-family: var(--font-slab);
+  }
+}
