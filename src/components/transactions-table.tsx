@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 
 import {
   Table,
@@ -13,8 +13,13 @@ import {
 import { useAsyncList } from '@react-stately/data'
 
 // TODO fix types
-export const TransactionsTable = ({ columns, rows }: { columns: any[]; rows: any[] }) => {
+export const TransactionsTable = ({  rows, statusFilter }: { rows: any[], statusFilter: string }) => {
   const [isLoading, setIsLoading] = React.useState(true)
+
+  useEffect(() => {
+    // This is some of the worst code I've written in a while.
+    list.reload()
+  }, [statusFilter])
 
   let list = useAsyncList({
     async load() {
@@ -40,6 +45,14 @@ export const TransactionsTable = ({ columns, rows }: { columns: any[]; rows: any
       }
     },
   })
+
+  const columns = [
+    { key: 'id', label: 'Id', allowsSorting: true },
+    { key: 'date', label: 'Date', allowsSorting: true },
+    { key: 'description', label: 'Description', allowsSorting: false },
+    { key: 'amount', label: 'Amount', allowsSorting: true },
+    { key: 'status', label: 'Status', allowsSorting: false },
+  ]
 
   return (
     <Table

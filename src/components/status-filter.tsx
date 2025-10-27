@@ -18,8 +18,6 @@ export const StatusFilter = ({ setStatusFilter }: { setStatusFilter: (status: st
     } else {
       setStatusFilter(selectedValue)
     }
-
-    console.log(selectedValue)
   }, [selectedValue, setStatusFilter])
 
   return (
@@ -37,6 +35,7 @@ export const StatusFilter = ({ setStatusFilter }: { setStatusFilter: (status: st
           selectedKeys={selectedKeys}
           selectionMode="single"
           variant="flat"
+          // TODO fix type error
           onSelectionChange={setSelectedKeys}
         >
           <DropdownItem key="all">All</DropdownItem>
