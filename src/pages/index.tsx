@@ -6,7 +6,6 @@ import { StatusFilter } from '@/components/status-filter'
 import DefaultLayout from '@/layouts/default'
 
 import mockdata from '@/mockdata'
-import { Transaction } from '@/types'
 
 export default function IndexPage() {
   const [statusFilter, setStatusFilter] = React.useState('')
